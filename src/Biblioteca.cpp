@@ -3,6 +3,7 @@
 #include <string>
 #include <algorithm>
 #include <iostream>
+#include <iomanip>
 #include <stdexcept>
 
 Biblioteca::Biblioteca() : proximoId(1) {}
@@ -12,6 +13,13 @@ void Biblioteca::cadastrar(std::string titulo, std::string artista, std::string 
     if (titulo.empty() || artista.empty() || album.empty())
     {
         throw std::invalid_argument("Titulo, artista e album nao podem ser vazios.");
+    }
+
+    if (titulo.find(';') != std::string::npos ||
+        artista.find(';') != std::string::npos ||
+        album.find(';') != std::string::npos)
+    {
+        throw std::invalid_argument("Titulo, artista e album nao podem conter ponto e virgula (;).");
     }
 
     if (duracao <= 0)
@@ -63,11 +71,15 @@ void Biblioteca::listar() const
     std::cout << "\n=== Biblioteca de Musicas ===" << std::endl;
     for (const auto &m : listaOrdenada)
     {
+        int min = m.getDuracao() / 60;
+        int seg = m.getDuracao() % 60;
+
         std::cout << "[" << m.getId() << "] "
                   << m.getArtista() << " - "
                   << m.getAlbum() << " - "
                   << m.getTitulo() << " ("
-                  << m.getDuracao() << "s)" << std::endl;
+                  << std::setw(2) << std::setfill('0') << min << ":"
+                  << std::setw(2) << std::setfill('0') << seg << ")" << std::endl;
     }
     std::cout << "=============================\n"
               << std::endl;
@@ -86,3 +98,4 @@ void Biblioteca::inserirCarregada(const Musica &m)
         proximoId = m.getId() + 1;
     }
 }
+
