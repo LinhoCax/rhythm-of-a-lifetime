@@ -2,8 +2,6 @@
 #include <vector>
 #include <string>
 #include <algorithm>
-#include <iostream>
-#include <iomanip>
 #include <stdexcept>
 
 Biblioteca::Biblioteca() : proximoId(1) {}
@@ -52,14 +50,8 @@ bool Biblioteca::existeMusica(int id) const
     return acervo.find(id) != acervo.end();
 }
 
-void Biblioteca::listar() const
+std::vector<Musica> Biblioteca::listar() const
 {
-    if (acervo.empty())
-    {
-        std::cout << "A biblioteca esta vazia." << std::endl;
-        return;
-    }
-
     std::vector<Musica> listaOrdenada;
     for (const auto &par : acervo)
     {
@@ -67,22 +59,7 @@ void Biblioteca::listar() const
     }
 
     std::sort(listaOrdenada.begin(), listaOrdenada.end());
-
-    std::cout << "\n=== Biblioteca de Musicas ===" << std::endl;
-    for (const auto &m : listaOrdenada)
-    {
-        int min = m.getDuracao() / 60;
-        int seg = m.getDuracao() % 60;
-
-        std::cout << "[" << m.getId() << "] "
-                  << m.getArtista() << " - "
-                  << m.getAlbum() << " - "
-                  << m.getTitulo() << " ("
-                  << std::setw(2) << std::setfill('0') << min << ":"
-                  << std::setw(2) << std::setfill('0') << seg << ")" << std::endl;
-    }
-    std::cout << "=============================\n"
-              << std::endl;
+    return listaOrdenada;
 }
 
 const std::map<int, Musica> &Biblioteca::getAcervo() const
@@ -98,4 +75,3 @@ void Biblioteca::inserirCarregada(const Musica &m)
         proximoId = m.getId() + 1;
     }
 }
-

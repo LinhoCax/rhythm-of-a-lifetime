@@ -17,7 +17,7 @@ public:
 
     void cadastrar(std::string titulo, std::string artista, std::string album, int duracao);
     int getTamanho() const;
-    void listar() const;
+    std::vector<Musica> listar() const;
     bool existeMusica(int id) const;
     const std::map<int, Musica> &getAcervo() const;
     void inserirCarregada(const Musica &m);

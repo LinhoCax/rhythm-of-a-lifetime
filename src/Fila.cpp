@@ -20,18 +20,7 @@ void Fila::pularMusica()
     musicasIds.pop_front();
 }
 
-void Fila::mostrarFila() const
+const std::list<int> &Fila::getMusicas() const
 {
-    if (musicasIds.empty())
-    {
-        std::cout << "A fila esta vazia no momento." << std::endl;
-        return;
-    }
-
-    std::cout << "Fila atual (IDs): ";
-    for (int id : musicasIds)
-    {
-        std::cout << "[" << id << "] ";
-    }
-    std::cout << std::endl;
+    return musicasIds;
 }

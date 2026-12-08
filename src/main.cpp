@@ -1,6 +1,9 @@
 #include <iostream>
+#include <iomanip>
 #include <stdexcept>
 #include <string>
+#include <vector>
+#include <list>
 #include "Biblioteca.hpp"
 #include "Fila.hpp"
 #include "Arquivo.hpp"
@@ -94,7 +97,29 @@ int main()
         }
         else if (opcao == 2)
         {
-            bib.listar();
+            std::vector<Musica> lista = bib.listar();
+            if (lista.empty())
+            {
+                std::cout << "A biblioteca esta vazia." << std::endl;
+            }
+            else
+            {
+                std::cout << "\n=== Biblioteca de Musicas ===" << std::endl;
+                for (const auto &m : lista)
+                {
+                    int min = m.getDuracao() / 60;
+                    int seg = m.getDuracao() % 60;
+
+                    std::cout << "[" << m.getId() << "] "
+                              << m.getArtista() << " - "
+                              << m.getAlbum() << " - "
+                              << m.getTitulo() << " ("
+                              << std::setw(2) << std::setfill('0') << min << ":"
+                              << std::setw(2) << std::setfill('0') << seg << ")" << std::endl;
+                }
+                std::cout << "=============================\n"
+                          << std::endl;
+            }
         }
         else if (opcao == 3 || opcao == 4)
         {
@@ -137,7 +162,20 @@ int main()
         }
         else if (opcao == 6)
         {
-            fila.mostrarFila();
+            const std::list<int> &ids = fila.getMusicas();
+            if (ids.empty())
+            {
+                std::cout << "A fila esta vazia no momento." << std::endl;
+            }
+            else
+            {
+                std::cout << "Fila atual (IDs): ";
+                for (int id : ids)
+                {
+                    std::cout << "[" << id << "] ";
+                }
+                std::cout << std::endl;
+            }
         }
         else if (opcao == 0)
         {

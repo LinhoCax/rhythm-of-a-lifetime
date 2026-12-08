@@ -2,7 +2,6 @@
 #define FILA_HPP
 
 #include <list>
-#include <iostream>
 
 class Fila
 {
@@ -13,7 +12,7 @@ public:
     void adicionarNoFim(int id);
     void adicionarNoInicio(int id);
     void pularMusica();
-    void mostrarFila() const;
+    const std::list<int> &getMusicas() const;
 };
 
 #endif

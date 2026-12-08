@@ -1,8 +1,7 @@
 sistema
-sistema.exe
+*.exe
 *.o
 *.db
 .DS_Store
 biblioteca.txt
-sistema.exe
 .vscode/
